@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Q4 Drill 1</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right,#919ed2,#4258ba);
+    padding:50px;
+}
+
+.title{
+    font-size:20px;
+    margin-bottom:20px;
+}
+
+.container{
+    background:#435972;
+    width:600px;
+    padding:25px;
+    border-radius:40px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    color:rgb(205, 191, 245);
+}
+
+.logo{
+    width:50px;
+}
+
+label{
+    font-size:28px;
+}
+
+input{
+    padding:8px;
+    border-radius:6px;
+    border:none;
+    width:180px;
+}
+
+button{
+    background:#a7a6eb;
+    border:none;
+    padding:10px 15px;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ffcc33;
+}
+
+#error{
+    color:red;
+    margin-left:10px;
+    font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="title">
+Electricity Consumption Classifier
+</div>
+
+<div class="container">
+
+<img src="https://cdn-icons-png.flaticon.com/512/1046/1046857.png" class="logo">
+
+<label>kWh</label>
+
+<input type="number" id="kwh" placeholder="Input kilowatt per hour">
+
+<button onclick="classify()">Consumption Classification</button>
+
+<span id="error"></span>
+
+</div>
+
+<script>
+
+function classify(){
+
+let kwh = document.getElementById("kwh").value;
+let error = document.getElementById("error");
+
+error.textContent = "";
+
+if(kwh === "" || kwh < 0){
+    error.textContent = "Please input a non-negative number.";
+    return;
+}
+
+kwh = Number(kwh);
+
+let result = "";
+
+if(kwh >=0 && kwh <=100){
+    result = "Lifeline Consumer : Discounted electricity rates.";
+}
+else if(kwh <=200){
+    result = "Low Consumption : Normal residential rate.";
+}
+else if(kwh <=300){
+    result = "Average Consumption : Typical electricity usage.";
+}
+else if(kwh <=500){
+    result = "High Consumption : Higher electricity usage.";
+}
+else{
+    result = "Very High Consumption : Heavy electricity users.";
+}
+
+alert("Average Consumption : " + result);
+
+}
+
+</script>
+
+</body>
+</html>
